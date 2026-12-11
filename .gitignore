@@ -33,6 +33,5 @@ demo_real/
 generator/alteration/fonts/*.ttf
 generator/alteration/fonts/*.ttc
 
-# 보험사 약관 PDF 와 색인 (공시실에서 직접 받음, 저장소에 넣지 않음)
-detector/pipeline/terms/
 generator/alteration/claude/stage/
+!detector/pipeline/terms/**/*.pdf

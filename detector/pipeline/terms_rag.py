@@ -6,7 +6,7 @@
     python -m detector.pipeline.terms_rag build                  # 약관 폴더/<보험사>/*.pdf → 색인(terms_index.json)
     python -m detector.pipeline.terms_rag search 골절 진단비      # 모든 보험사
     python -m detector.pipeline.terms_rag search --보험사 삼성화재 골절 진단비
-약관 폴더: 환경변수 TERMS_DIR (기본 detector/pipeline/terms/, 저장소에는 PDF 를 넣지 않음). 보험사마다 하위 폴더 하나.
+약관 폴더: 환경변수 TERMS_DIR (기본 detector/pipeline/terms/). 보험사마다 하위 폴더 하나.
 없으면 근거 없이 그대로 동작.
 """
 import json

@@ -114,10 +114,10 @@ VLM 판독값에 돌려 `logic["focus"]` 로 냅니다 (`engines.logic`). 위치
 판정에는 쓰지 않고 근거로만 보여 줍니다.
 
 ```bash
-# 약관 PDF 는 저장소에 넣지 않았습니다. 각 보험사 공시실에서 받아 detector/pipeline/terms/<보험사>/*.pdf 에 둡니다 (다른 곳이면 TERMS_DIR)
-.venv/bin/python -m detector.pipeline.terms_rag build                              # PDF → terms_index.json
+# 약관 PDF 와 색인은 detector/pipeline/terms/ 에 들어 있습니다 (다른 곳이면 TERMS_DIR). 약관을 더 넣으면 build 만 다시
+.venv/bin/python -m detector.pipeline.terms_rag build                              # terms/<보험사>/*.pdf → terms/terms_index.json
 .venv/bin/python -m detector.pipeline.terms_rag search --보험사 삼성화재 골절 진단비
 ```
 
-색인해 본 약관: 6개 보험사(DB손해보험 · 삼성화재 · 현대해상 · 한화손해보험 · KB손해보험 · 메리츠화재)의 공개 약관 12개, 조항 8,658개.
+넣은 약관 (각 사 공시실 공개 파일, 2026-11-20): 6개 보험사(DB손해보험 · 삼성화재 · 현대해상 · 한화손해보험 · KB손해보험 · 메리츠화재)의 공개 약관 12개, 조항 8,658개.
 실손 약관만 있는 보험사는 암 · 골절 · 화상 · 수술 · 입원이 '조항 없음'으로 나옵니다. 약관이 없으면 근거 없이 그대로 동작합니다.
