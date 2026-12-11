@@ -20,8 +20,13 @@
 | [**`generator/alteration/claude/`**](generator/alteration/claude/) | **숫자 한 글자 복사 변조 (Claude 변조코드)**: 같은 서류 안의 다른 숫자 글자를 잘라 옮겨 붙임 → 글꼴 · 잉크 · 흐림이 원본과 같은 고난도 변조 |
 | [**`detector/`**](detector/) | **위변조 탐지기**: OpenRouter VLM 으로 문서 값을 읽고, **로직(공식 근거 규칙)** 과 **이미지 픽셀(다시 그린 칸)** 두 엔진으로 동시에 검사 |
 
-![탐지기 전체 구조: VLM 판독 → 로직 엔진, 픽셀 엔진 병렬 → 등급형 판정](docs/images/architecture.png)
-<sub>탐지기 전체 구조: VLM 판독 → 로직 엔진, 픽셀 엔진 병렬 → 등급형 판정</sub>
+```
+generator/forgery      공식 서식 + 공식 기준 자료 ──→ 가상 진단서 · 영수증 (위조)
+generator/alteration   실제 서류 사진 ──→ 한 칸만 바꾼 변조본 + 마스크 + 라벨 (변조)
+                                                     │  평가셋
+detector/              서류 사진 ──┬─ OpenRouter VLM 문서 값 읽기 → 로직 엔진 ─┐
+                                   └─ 이미지 픽셀 엔진 ─────────────────────────┴→ 위변조 의심 / 확인 필요 / 정상 + 근거 위치
+```
 
 ## 예시
 

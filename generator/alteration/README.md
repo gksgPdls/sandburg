@@ -11,12 +11,6 @@
 
 v2 는 단계별로 켜고 끌 수 있습니다: 획 지우기 → 글꼴 맞추기 → 자리 · 기울기 · 원근 → 종이 질감 · 흐림 → SD 테두리 블렌딩 (`forge_config.json`).
 
-![변조 v1: AI 인페인팅과 링 마스크](../../docs/images/alteration_v1.png)
-<sub>변조 v1: AI 인페인팅과 링 마스크</sub>
-
-![변조 v2: 획 지우기 → 기울기·원근 → 글꼴 맞추기 → 새 값 쓰기 → 질감 맞추기](../../docs/images/alteration_v2.png)
-<sub>변조 v2: 획 지우기 → 기울기·원근 → 글꼴 맞추기 → 새 값 쓰기 → 질감 맞추기</sub>
-
 ![원본과 변조본의 바뀐 칸 확대 비교 (가상 서류)](../../docs/images/alteration_examples.png)
 <sub>원본과 변조본의 바뀐 칸 확대 비교 (가상 서류)</sub>
 
