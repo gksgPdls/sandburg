@@ -36,3 +36,4 @@ generator/alteration/fonts/*.ttc
 generator/alteration/claude/stage/
 !detector/pipeline/terms/**/*.pdf
 !docs/images/*.png
+!docs/reports/*.pdf

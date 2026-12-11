@@ -40,6 +40,20 @@ detector/              서류 사진 ──┬─ OpenRouter VLM 문서 값 읽�
 
 ![로직 엔진 탐지 결과](docs/images/detection_result.png)
 
+## 주간 보고서
+
+인턴십 기간에 주차별로 작성한 보고서입니다.
+
+| 주차 | 보고서 |
+|---|---|
+| 1주차 | [시장조사 보고서](docs/reports/1주차_시장조사_보고서.pdf) |
+| 2-3주차 | [위조문서 생성기 보고서](docs/reports/2-3주차_위조문서_생성기_보고서.pdf) |
+| 4주차 | [변조문서 생성기 보고서](docs/reports/4주차_변조문서_생성기_보고서.pdf) |
+| 5-6주차 | [로직엔진 보고서](docs/reports/5-6주차_로직엔진_보고서.pdf) |
+| 7주차 | [VLM 판독기 보고서](docs/reports/7주차_VLM_판독기_보고서.pdf) |
+| 8주차 | [통합탐지기 및 성능평가 보고서](docs/reports/8주차_통합탐지기_및_성능평가_보고서.pdf) |
+| 9-10주차 | [데이터셋 통합 및 마무리 보고서](docs/reports/9-10주차_데이터셋_통합_및_마무리_보고서.pdf) |
+
 ## 설치
 
 macOS 기준입니다 (로직 엔진의 한글 OCR 이 Apple Vision 을 씁니다).
@@ -54,7 +68,7 @@ OpenRouter 키는 환경변수 `OPENROUTER_API_KEY` 나 `.venv/bin/python detect
 
 ## 공개 범위
 
-- 실제 서류 사진 · 라벨 · 평가 결과는 개인정보라 넣지 않았습니다. 코드와 공개 기준 자료(심평원 수가 · 상병마스터 · 공휴일 · 세무서 코드 · 법제처 서식)만 있습니다.
+- 실제 서류 사진 · 라벨은 개인정보라 넣지 않았습니다. 주간 보고서에는 실서류 평가의 집계 수치만 적었습니다. 코드와 공개 기준 자료(심평원 수가 · 상병마스터 · 공휴일 · 세무서 코드 · 법제처 서식)만 있습니다.
 - 위조 생성기의 환자 정보(`generator/forgery/config/patient.yaml`, 송해성)는 실존 인물이 아닌 가상 인물입니다. 생성 결과를 비교하기 위해 모든 서류에 같은 환자로 고정한 통제변인입니다.
 - 외부 AI(OpenRouter)에는 합성 서류만 보냅니다. `detector/reader/or_client.refuse_real()` 이 실서류로 보이는 경로 · 파일 이름을 보내기 전에 막습니다.
 - 윈도우 글꼴은 라이선스 때문에 넣지 않았습니다 ([`generator/alteration/fonts/README.md`](generator/alteration/fonts/README.md)).
