@@ -1,4 +1,4 @@
-"""팀 공용 평가셋 채점기. 평가셋 폴더에 '채점.py'로 복사되어 들어간다 (make_testset.py).
+"""팀 공용 평가셋 채점기. 평가셋 폴더에 '채점.py'로 복사해 쓴다 (평가셋 형식: detector/eval/evalsets/README.md).
 
     python 채점.py 답안/답안_VLM판단_v1.csv           한 개
     python 채점.py 답안/*.csv                           여러 개를 한꺼번에 (점수판이 한 번에 갱신됨)

@@ -28,6 +28,10 @@ detector/              서류 사진 ──┬─ OpenRouter VLM 문서 값 읽�
                                    └─ 이미지 픽셀 엔진 ─────────────────────────┴→ 위변조 의심 / 확인 필요 / 정상 + 근거 위치
 ```
 
+위조 문서 생성기 출력 예시 (진단서 · 진료비 계산서·영수증). 환자 · 병원 · 의사 정보는 모두 가상이며, 환자는 생성 결과를 비교하기 위해 고정한 가상 인물입니다.
+
+![위조 문서 생성기 출력 예시](docs/images/generated_sample.png)
+
 ## 설치
 
 macOS 기준입니다 (로직 엔진의 한글 OCR 이 Apple Vision 을 씁니다).
@@ -51,6 +55,6 @@ OpenRouter 키는 환경변수 `OPENROUTER_API_KEY` 나 `.venv/bin/python detect
 
 | 이름 | 담당 |
 |---|---|
-| 혜인 ([gksgPdls](https://github.com/gksgPdls)) | 위조 생성기 `generator/forgery`, 숫자 복사 변조 `generator/alteration/claude`, 로직 엔진 `detector/logic`, 합친 탐지기 `detector/pipeline` (VLM 읽기 · 병렬 결합 · 약관 근거 검색) |
+| 한혜인 ([gksgPdls](https://github.com/gksgPdls)) | 위조 생성기 `generator/forgery`, 숫자 복사 변조 `generator/alteration/claude`, 로직 엔진 `detector/logic`, 합친 탐지기 `detector/pipeline` (VLM 읽기 · 병렬 결합 · 약관 근거 검색) |
 | 허소영 ([soyoungheo429](https://github.com/soyoungheo429)) | 변조 생성기 `generator/alteration/forge`, 픽셀 엔진 `detector/pixel` |
 | 김동현 ([nuzz3800](https://github.com/nuzz3800)) | 조작 방법별 변조 `generator/alteration/methods`, VLM 판독기 `detector/reader`, 채점 `detector/eval` |

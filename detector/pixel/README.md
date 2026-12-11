@@ -6,7 +6,7 @@
 | `v2/` | 글자·픽셀 일관성 (A 검사): 굵기·자간·높이·획 테두리·흰 박스·기울기·카피앤무브 거르기·형식 규칙. 같은 문서의 같은 종류 칸끼리 비교, 원본 없이 문서 전체 검사 | 완료 (2026-11) |
 | `common/` | 공통: 글자 칸 찾기 `ocr.py` (RapidOCR·tesseract), 같은 종류 칸 묶기 `cells.py` | |
 
-예전 이름은 그대로 동작한다: `from detector.pixel import detect, measure` → v1, `from detector.core import ...` → `detector.v1.core`.
+예전 이름도 그대로 동작합니다: `from detector.pixel import detect, measure` → v1, `from detector.core import ...` → `detector.v1.core`.
 
 평가 스크립트: v1 `detector/pixel/scripts/v1/` (evaluate, tune, evaluate_locate ...), v2 `detector/pixel/scripts/v2/` (평가셋, 칸 찾기 캐시, 평가).
 v1 상태를 그대로 보려면 git 태그 `detector-v1`.

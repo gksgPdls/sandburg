@@ -2,7 +2,7 @@
 
 - 키는 환경변수 OPENROUTER_API_KEY 또는 ~/.openrouter_key 파일에서만 읽는다. 화면·로그·결과 파일에 절대 남기지 않는다.
   (키 저장: save_key.py — 키를 화면에 안 보이게 입력받아 ~/.openrouter_key 에 저장)
-- **합성 서류만 보낸다.** 실서류·1차 과제 데이터는 보내지 않는다. 사진을 보내는 모든 길이 refuse_real() 을 거친다.
+- **합성 서류만 보낸다.** 실서류와 실서류로 만든 변조본은 보내지 않는다. 사진을 보내는 모든 길이 refuse_real() 을 거친다.
 - 운영 조건과 같게: 온도 0, 시드 고정, 생각(reasoning) 끔이 기본. 데이터를 학습에 쓰는 제공 업체는 피한다(data_collection: deny).
 - 응답마다 실제로 처리한 모델·제공 업체·시간·토큰·비용을 함께 돌려준다 (재현성 기록용).
 """
@@ -25,9 +25,8 @@ Image.MAX_IMAGE_PIXELS = None
 # (평가셋 v2 실행에서 OpenInference 108건 중 89건, 다시 시험한 Relace 영수증 5건 중 4건). 사진을 잘 읽은 업체만 쓴다.
 # 같은 모델이라도 업체에 따라 결과가 달라지므로 업체는 결과마다 기록한다.
 PROVIDER_ONLY = {"deepseek/deepseek-v4.1-flash-1017": ["Cohere", "ModelRun", "Wafer"]}
-# 실서류(와 실서류로 만든 1차 과제 데이터)를 알아보는 표시. 폴더 위치가 사람마다 달라도 막히게 이름으로 본다
+# 실서류(와 실서류로 만든 변조본)를 알아보는 표시. 폴더 위치가 사람마다 달라도 막히게 이름으로 본다
 REAL_PARTS = {"real_docs", "dataset", "demo_real"}
-REAL_PATHS = ("detector/logic/demo/",)          # 로직 엔진 실험 샘플: 1차 과제(실서류로 만든) 변조가 섞여 있음
 REAL_NAME = re.compile(r"(\d{6,})_\d{3}_(?:med|surg|dig)_\d{8}_DTB\d{3}_F\d+", re.I)   # 사고번호_순번_med_날짜_DTB코드_F번호
 
 
@@ -37,7 +36,7 @@ def refuse_real(path):
     p = Path(path).resolve()
     parts = [s.lower() for s in p.parts]
     m = REAL_NAME.search(p.name)
-    if (REAL_PARTS & set(parts) or any("real_docs" in s for s in parts) or any(x in p.as_posix() + "/" for x in REAL_PATHS)
+    if (REAL_PARTS & set(parts) or any("real_docs" in s for s in parts)
             or (m and not m.group(1).startswith("999"))):
         raise SystemExit(f"실서류로 보여 멈춥니다: {p.name} — 외부 AI 에는 합성 서류만 보냅니다 "
                          "(합성 서류인데 막혔다면 dataset · real_docs 밖 폴더로 옮기고 이름을 바꾸세요)")

@@ -49,5 +49,5 @@ v2 는 단계별로 켜고 끌 수 있습니다: 획 지우기 → 글꼴 맞추
 cd generator/alteration/methods/scripts && ../../../../.venv/bin/python make_edms.py --per-axis 5 --normal 5 --seed 0
 ```
 
-맥에서는 `run/` 의 번호 순 실행 파일이나 `0_변조_한번에_v3.command` 를 더블클릭해도 됩니다. 결과는 저장소 맨 위 `outputs/` 에 쌓입니다 (git 제외).
+결과는 저장소 맨 위 `outputs/` 에 쌓입니다 (git 제외).
 글꼴 맞추기에 쓰는 윈도우 글꼴은 [`fonts/README.md`](fonts/README.md) 를 보고 직접 넣습니다.

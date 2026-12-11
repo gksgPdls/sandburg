@@ -37,7 +37,7 @@ OUT = ROOT / "outputs/고도화"
 def doc_threshold(only="all"):
     p = ROOT / "outputs/reports" / ("locate_evaluation_rapid.json" if only == "all" else f"locate_evaluation_rapid_{only}.json")
     if not p.exists():
-        sys.exit(f"먼저 탐지기_모든칸평가.command 를 돌려야 함 ({p.name} 없음)")
+        sys.exit(f"먼저 evaluate_locate.py --collect 를 돌려야 함 ({p.name} 없음)")
     return json.load(open(p, encoding="utf-8"))["문서_기준_희귀도"]
 
 

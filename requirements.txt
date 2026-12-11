@@ -10,7 +10,8 @@ matplotlib==3.9.4
 pytesseract==0.3.13
 python-dotenv==1.2.1
 requests==2.32.5
-google-generativeai==0.8.6
 PyWavelets==1.6.0
 opencv-python==4.10.0.84  # 조작 방법별 변조 코드(generator/alteration/methods/scripts)용
 rapidocr-onnxruntime==1.4.4  # 논리 맞추기 목록용 OCR (logic_list.py)
+fonttools==4.60.1          # 생성기 글꼴 줄이기 도구 (generator/forgery/tools/make_font_subset.py)
+scikit-learn==1.6.1        # 픽셀 엔진 v1 가중치 실험 (detector/pixel/scripts/v1/experiments)

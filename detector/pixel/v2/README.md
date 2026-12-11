@@ -16,8 +16,7 @@
 
 검사는 `checks.py`의 CHECKS에 등록 → `detector/pixel/scripts/v2/evaluate.py`로 평가 (정탐·오탐·미탐, 위치 적중). A0 = v1 탐지기 기준선.
 
-## 현재 상태 (2026-11-06)
+## 최종 상태 (2026-11)
 - 주 검사: **A11_다시그린칸** (`smooth.py`). 시험용 정상 581장 오탐 9.8%, 고도화 변조 167장 재현율 28.7%, v1 위조 503장 33.6% (튜닝 정상 10% 기준).
-- 자세한 수치·해 본 것: `outputs/reports/탐지기v2_진행_20261106.md`
-- 실행: `detector/pixel/run/9_탐지기v2_전체평가.command`
+- 실행: `build_evalset.py` → `ocr_cache.py` → `evaluate.py --checks A11_다시그린칸,A5_흰박스,A9_질감,A10_같은숫자,A0_기존탐지기` → `combine.py` (모두 `detector/pixel/scripts/v2/`)
 - 파일: segment.py(숫자 자르기) · digit_shape.py(같은 숫자 비교) · cellfilter.py(비교 칸) · texture.py(A9) · smooth.py(A11) · whitebox.py(A5) · checks.py(등록)

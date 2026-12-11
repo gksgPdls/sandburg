@@ -1,5 +1,5 @@
 """풀이 틀: 아래 판단() 함수 하나만 채우면 문제를 차례로 돌려 답안 CSV를 만든다.
-평가셋 폴더에 '풀이_틀.py'로 복사되어 들어간다 (make_testset.py). 자기 이름으로 복사해서 고쳐 쓴다 (예: 풀이_VLM판단.py).
+평가셋 폴더에 '풀이_틀.py'로 복사해 쓴다 (평가셋 형식: detector/eval/evalsets/README.md). 자기 이름으로 복사해서 고쳐 쓴다 (예: 풀이_VLM판단.py).
 
     python 풀이_VLM판단.py --이름 VLM판단_v1 --처음 10      먼저 10문제만 시험
     python 풀이_VLM판단.py --이름 VLM판단_v1               전체 → 답안/답안_VLM판단_v1.csv
