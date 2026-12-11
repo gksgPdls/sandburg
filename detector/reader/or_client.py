@@ -27,7 +27,7 @@ Image.MAX_IMAGE_PIXELS = None
 PROVIDER_ONLY = {"deepseek/deepseek-v4.1-flash-1017": ["Cohere", "ModelRun", "Wafer"]}
 # 실서류(와 실서류로 만든 1차 과제 데이터)를 알아보는 표시. 폴더 위치가 사람마다 달라도 막히게 이름으로 본다
 REAL_PARTS = {"real_docs", "dataset", "demo_real"}
-REAL_PATHS = ("detector/logic/demo/",)          # 혜인 님 실험 화면 샘플: 1차 과제(실서류로 만든) 변조가 섞여 있음
+REAL_PATHS = ("detector/logic/demo/",)          # 로직 엔진 실험 샘플: 1차 과제(실서류로 만든) 변조가 섞여 있음
 REAL_NAME = re.compile(r"(\d{6,})_\d{3}_(?:med|surg|dig)_\d{8}_DTB\d{3}_F\d+", re.I)   # 사고번호_순번_med_날짜_DTB코드_F번호
 
 

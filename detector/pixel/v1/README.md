@@ -19,17 +19,6 @@ r["verdict"]["suspicious"]   # True = 위조 의심
 r["methods"]["noise"]        # 탐지법별 측정값·판정
 ```
 
-## 웹 화면
-
-이미지를 올리고 칸을 드래그하면 판정, 탐지법별 결과, 비교 패치와 노이즈 지도가 바로 나온다. 이미지는 이 컴퓨터 밖으로 나가지 않음.
-
-```bash
-cd ~/dev/repo
-.venv/bin/python -m detector.pixel.web        # http://localhost:8765 가 자동으로 열림
-```
-
-또는 Finder에서 `detector/pixel/run/6_탐지기_웹화면.command`를 더블클릭. 추가 설치 없음 (자동 칸 찾기만 tesseract 필요).
-
 ## 구조
 
 | 파일 | 역할 |
@@ -41,7 +30,6 @@ cd ~/dev/repo
 | `locate.py` | 좌표 없이 OCR로 금액·날짜 칸 자동 탐색 |
 | `normal_reference.json` | 정상 문서 측정값 분포 (희귀도 계산용) |
 | `__main__.py` | 터미널 CLI |
-| `web/` | 웹 화면 (index.html, 분석 서버) |
 
 탐지법 추가: `methods.py`에 함수 추가 + `METHODS`에 등록 → `config.json`에 규칙 추가.
 

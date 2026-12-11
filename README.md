@@ -40,6 +40,6 @@ OpenRouter 키는 환경변수 `OPENROUTER_API_KEY` 나 `.venv/bin/python detect
 
 | 사람 | 맡은 부분 |
 |---|---|
-| 혜인 ([gksgPdls](https://github.com/gksgPdls)) | 위조 생성기 `generator/forgery`, 숫자 복사 변조 `generator/alteration/claude`, 로직 엔진 `detector/logic`, 합친 탐지기 `detector/pipeline` (VLM 읽기 · 병렬 결합 · 웹 화면 · 약관 근거 검색) |
+| 혜인 ([gksgPdls](https://github.com/gksgPdls)) | 위조 생성기 `generator/forgery`, 숫자 복사 변조 `generator/alteration/claude`, 로직 엔진 `detector/logic`, 합친 탐지기 `detector/pipeline` (VLM 읽기 · 병렬 결합 · 약관 근거 검색) |
 | 허소영 ([soyoungheo429](https://github.com/soyoungheo429)) | 변조 생성기 `generator/alteration/forge`, 픽셀 엔진 `detector/pixel` |
 | 김동현 ([nuzz3800](https://github.com/nuzz3800)) | 조작 방법별 변조 `generator/alteration/methods`, VLM 판독기 `detector/reader`, 채점 `detector/eval` |

@@ -21,8 +21,6 @@ detector/logic/        탐지기 본체
   focus.py                규칙 F: 보험금이 걸린 진단서 칸
   data/                   심평원 단가표 2024~2026, 상병마스터 2025.9, 부담률·공휴일·세무서 코드, F 규칙 근거
   규칙_적용기준.md          적용·제외 기준
-detector/logic/web/          실험 화면 (이 맥 안에서만 도는 서버, http://localhost:8766)
-detector/logic/실험화면.command   더블클릭하면 실험 화면이 열림
 ```
 
 평가 스크립트·설계 문서는 실행에 필요 없어 이 브랜치에는 넣지 않았습니다.
@@ -44,4 +42,3 @@ r["findings"]               # [{rule, grade(확정·강함·참고), title, boxe
 r["focus"]                  # 보험금이 걸린 칸 — '여기를 보라'
 ```
 
-실험 화면: `detector/logic/실험화면.command` 더블클릭, 또는 `.venv/bin/python detector/logic/web/__main__.py`
