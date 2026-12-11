@@ -3,19 +3,19 @@
 같은 원본 30장으로 단계를 하나씩 쌓아가며 비교한다. 결과는 outputs/고도화/.
 
     python generator/alteration/forge/2_render/forge_v2.py select                 원본 30장 고르기 (원본목록.csv)
-    python generator/alteration/forge/2_render/forge_v2.py baseline               00_기존 (내 방식 복사, 동현님 방식 재현)
+    python generator/alteration/forge/2_render/forge_v2.py baseline               00_기존 (AI 인페인팅 방식 복사, methods 방식 재현)
     python generator/alteration/forge/2_render/forge_v2.py run --branch reuse --steps 1 --out 01_배경
     python generator/alteration/forge/2_render/forge_v2.py run --branch ai --steps 1 --out 01_배경    (SD 필요, 맥에서 실행)
     python generator/alteration/forge/2_render/forge_v2.py compare --out 01_배경 --prev 00_기존       비교 이미지와 점수
 
 갈래
-- ai     AI 인페인팅 (내 방식 개선): 글자 획 자리를 SD가 채우고 숫자는 폰트로 쓴다
-- reuse  재사용 위조 (동현님 방식 개선): 글자 획 자리를 주변 종이로 메우고, 문서 안 글자를 재사용한다
+- ai     AI 인페인팅 (기존 방식 개선): 글자 획 자리를 SD가 채우고 숫자는 폰트로 쓴다
+- reuse  재사용 위조 (methods 방식 개선): 글자 획 자리를 주변 종이로 메우고, 문서 안 글자를 재사용한다
 
 단계 (--steps, 누적)
 1  배경: 칸 전체를 칠하지 않고 글자 획 자리만 지운다. 표 선은 지우지 않는다
 4  [AI] 폰트 맞추기: 원래 값을 후보 폰트로 그려 원본과 가장 닮은 폰트, 굵기, 흐림, 자간을 골라 새 값을 씀 (font_match.py)
-6  [AI] SD 블렌딩: 글자 바깥 테두리만 SD로 약하게 다시 그린다 (기존 내 방식과 같은 처리)
+6  [AI] SD 블렌딩: 글자 바깥 테두리만 SD로 약하게 다시 그린다 (기존 AI 인페인팅 방식과 같은 처리)
 
     python generator/alteration/forge/2_render/forge_v2.py run --branch ai --steps 1,6 --out 06_AI블렌딩 --name AI_블렌딩있음
 """
@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # generator/alter
 import genpath  # noqa: E402,F401  (하위 폴더 1_vlm·2_render·3_logic·4_compare 경로)
 sys.path.insert(0, str(ROOT / "dataset" / "scripts"))
 sys.path.insert(0, str(ROOT))
-import edit_ops  # noqa: E402  (동현님 함수)
+import edit_ops  # noqa: E402  (methods 함수)
 
 # 맥 기본 폰트가 없는 환경(리눅스)에서는 비슷한 고딕체로 대신한다
 _FALLBACK_FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
@@ -107,7 +107,7 @@ def stroke_mask(gray, box):
 
 def paper_grain(gray, box, ring=10):
     """칸 주변 종이의 잔결 크기. 조명 같은 완만한 밝기 변화는 빼고, 픽셀 단위 흔들림만 잰다.
-    (동현님 erase는 종이 전체 표준편차를 써서 잡음이 주변보다 1.5배 정도 세게 들어갔음)"""
+    (methods 의 erase는 종이 전체 표준편차를 써서 잡음이 주변보다 1.5배 정도 세게 들어갔음)"""
     x, y, w, h = box
     y0, y1, x0, x1 = max(y - ring, 0), y + h + ring, max(x - ring, 0), x + w + ring
     g = gray[y0:y1, x0:x1].astype(np.float32)
@@ -124,7 +124,7 @@ def stroke_only(gray_box):
 
 
 def erase_reuse(img, box, seed=0):
-    """[재사용] 동현님 erase 방식(글자 획만 주변 종이로 메우고 종이 결 잡음).
+    """[재사용] methods 의 erase 방식(글자 획만 주변 종이로 메우고 종이 결 잡음).
     바꾼 점: 표 선 보호, 잡음 크기를 주변 종이 잔결에 맞춤."""
     x, y, w, h = box
     full_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -219,7 +219,7 @@ def erase_ai(img, box, seed=0):
 
 
 def ring_blend(img, box, seed=0):
-    """[AI] 6단계: 기존 내 방식처럼 글자 영역 바깥 테두리(14px)만 SD로 약하게 다시 그려 경계를 섞는다.
+    """[AI] 6단계: 기존 AI 인페인팅 방식처럼 글자 영역 바깥 테두리(14px)만 SD로 약하게 다시 그려 경계를 섞는다.
     글자 영역 자체는 SD가 건드리지 않는다."""
     global _PIPE
     sys.path.insert(0, str(ROOT / "scripts" / "generate"))
@@ -252,7 +252,7 @@ def ring_blend(img, box, seed=0):
     return (max(x - r, 0), max(y - r, 0), w + 2 * r, h + 2 * r)
 
 
-# ---------- 새 값 쓰기 (1단계에서는 동현님 write 그대로, 4단계에서 개선) ----------
+# ---------- 새 값 쓰기 (1단계에서는 methods 의 write 그대로, 4단계에서 개선) ----------
 
 def free_left(gray, box, limit):
     """box 왼쪽으로 글자나 선이 나오기 전까지 빈 종이 폭."""
@@ -295,7 +295,7 @@ def text_angle(geo):
 
 def glyph_metrics(gray, box):
     """칸 안 글자의 오른쪽 끝, 숫자 윗선, 높이, 진하기. 표 선은 빼고 잰다.
-    (동현님 ink_bbox, digit_extent는 칸 안에 표 선이 걸치면 선까지 글자로 봐서 글자가 크게 써졌음)"""
+    (methods 의 ink_bbox, digit_extent는 칸 안에 표 선이 걸치면 선까지 글자로 봐서 글자가 크게 써졌음)"""
     x, y, w, h = box
     m, _ = stroke_mask(gray, box)
     m = m > 0
@@ -367,13 +367,13 @@ def cmd_select(args):
     print(f"{len(pick)}장 선택 (금액 {sum(r['kind']=='금액' for r in pick)}, 날짜 {sum(r['kind']=='날짜' for r in pick)}) -> {LIST_CSV}")
 
 
-# 앞의 것이 안 되면 다음 것을 시도 (모두 동현님 코드 그대로)
+# 앞의 것이 안 되면 다음 것을 시도 (모두 methods 코드 그대로)
 DH_OPS = {"금액": {"write": ["digit", "sum_break"], "copy": ["digit_combo", "copymove"]},
           "날짜": {"write": ["date_shift", "date_conflict"], "copy": ["date_copy"]}}
 
 
 def erase_v2_for_dh(img, box, seed=0):
-    """동현님 edit_ops.erase와 같은 입출력으로 감싼 1단계 지우기 (실행 중에만 바꿔 끼움, 동현님 파일은 그대로)."""
+    """methods 의 edit_ops.erase와 같은 입출력으로 감싼 1단계 지우기 (실행 중에만 바꿔 끼움, methods 의 파일은 그대로)."""
     _, m = erase_reuse(img, box, seed)
     if m is None or not m.any():
         return None
@@ -382,9 +382,9 @@ def erase_v2_for_dh(img, box, seed=0):
 
 
 def dh_real(orig, kind, mode, seed, step1=False):
-    """기존 팀원 방식: 동현님 auto_receipt.py 조작 함수를 고치지 않고 그대로 돌린 결과.
-    칸과 새 값은 동현님 코드가 직접 고른다(금액: digit / digit_combo, 날짜: date_shift / date_copy).
-    못 하면 None (동현님 코드도 그 원본은 건너뜀)."""
+    """기존 methods 방식: methods 의 auto_receipt.py 조작 함수를 고치지 않고 그대로 돌린 결과.
+    칸과 새 값은 methods 코드가 직접 고른다(금액: digit / digit_combo, 날짜: date_shift / date_copy).
+    못 하면 None (methods 코드도 그 원본은 건너뜀)."""
     import random as _random
     import auto_receipt as AR
     original_erase = edit_ops.erase
@@ -416,7 +416,7 @@ def _dh_real(AR, _random, orig, kind, mode, seed):
 
 def copy_digit(img, orig, orig_gray, box, row, lib, seed):
     """[글자 복사] 라벨 칸의 원래 값에서 한 글자만, 문서 안에 있는 같은 크기의 다른 숫자로 바꾼다.
-    금액은 맨 앞자리를 더 큰 숫자로, 날짜는 일(日)의 끝자리를 바꾼다(동현님 digit_combo, date_copy와 같은 규칙).
+    금액은 맨 앞자리를 더 큰 숫자로, 날짜는 일(日)의 끝자리를 바꾼다(methods 의 digit_combo, date_copy와 같은 규칙).
     문서에 쓸 글자가 없으면 None (건너뜀). 지우기는 1단계 방식(erase_reuse)."""
     import random as _random
     import auto_receipt as AR
@@ -471,10 +471,10 @@ def _write_log(path, log):
 
 
 def cmd_baseline(args):
-    """00_기존: 내방식(기존 결과 복사), 동현님_write, 동현님_copy(동현님 코드 그대로 실행한 결과)."""
+    """00_기존: AI인페인팅(기존 결과 복사), methods_write, methods_copy(methods 코드 그대로 실행한 결과)."""
     import zlib
     out = OUT_ROOT / "00_기존"
-    mine, dw, dc = out / "내방식", out / "동현님_write", out / "동현님_copy"
+    mine, dw, dc = out / "AI인페인팅", out / "methods_write", out / "methods_copy"
     for d in (mine, dw, dc):
         d.mkdir(parents=True, exist_ok=True)
     logs = {d: [] for d in (mine, dw, dc)}
@@ -489,7 +489,7 @@ def cmd_baseline(args):
         for d, mode in ((dw, "write"), (dc, "copy")):
             res = dh_real(orig, row["kind"], mode, zlib.crc32(sid.encode()))
             if res is None:
-                logs[d].append({"id": sid, "변경": "건너뜀(동현님 코드가 고칠 칸을 못 찾음)"})
+                logs[d].append({"id": sid, "변경": "건너뜀(methods 코드가 고칠 칸을 못 찾음)"})
                 continue
             im, mask, desc = res
             save_image(im, d / f"{sid}.jpg")
@@ -516,7 +516,7 @@ def cmd_run(args):
     log = []
     rows = load_list()
     def ai_edit(img, orig, orig_gray, row, box, entry, i):
-        """내 방식 칸 하나 고치기 (지우기 → B4 → 4단계 쓰기 → B6 → C2 → B3). 쓴 영역."""
+        """AI 인페인팅 방식 칸 하나 고치기 (지우기 → B4 → 4단계 쓰기 → B6 → C2 → B3). 쓴 영역."""
         if args.no_sd:
             erase_reuse(img, box, seed=i)   # SD 없이 빠르게 볼 때 (리눅스 시험용)
         else:
@@ -642,12 +642,12 @@ def cmd_run(args):
                 print(f"{i + 1}/{len(rows)} {sid} {entry['변경']}", flush=True)
                 continue
         else:
-            # 1단계 적용 팀원 방식: 동현님 코드를 그대로 돌리되 지우기만 1단계 방식으로 바꿔 끼움.
-            # 난수가 같아서 기존 팀원 방식과 같은 칸, 같은 새 값이 나온다
+            # 1단계 적용 methods 방식: methods 코드를 그대로 돌리되 지우기만 1단계 방식으로 바꿔 끼움.
+            # 난수가 같아서 기존 methods 방식과 같은 칸, 같은 새 값이 나온다
             import zlib
             res = dh_real(orig, row["kind"], args.mode, zlib.crc32(sid.encode()), step1=True)
             if res is None:
-                log.append({**entry, "변경": "건너뜀(동현님 코드가 고칠 칸을 못 찾음)"})
+                log.append({**entry, "변경": "건너뜀(methods 코드가 고칠 칸을 못 찾음)"})
                 continue
             im, mask, desc = res
             save_image(im, out / f"{sid}{ext}")

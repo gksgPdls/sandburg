@@ -25,10 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # generator/alter
 import genpath  # noqa: E402,F401  (하위 폴더 1_vlm·2_render·3_logic·4_compare 경로)
 
 
-NICE = {"내방식": "내 방식", "동현님_write": "팀원 방식(폰트로 쓰기)", "동현님_copy": "팀원 방식(글자 복사)",
-        "AI": "내 방식(AI)", "재사용_write": "팀원 방식(폰트로 쓰기)", "재사용_copy": "팀원 방식(글자 복사)",
-        "AI_블렌딩있음": "내 방식(AI) + SD 블렌딩", "AI_윈도우폰트": "내 방식(AI, 윈도우 글꼴)",
-        "AI_최종": "내 방식 최종(1+4단계)",
+NICE = {"AI인페인팅": "AI 인페인팅 방식", "methods_write": "methods 방식(폰트로 쓰기)", "methods_copy": "methods 방식(글자 복사)",
+        "AI": "AI 인페인팅 방식", "재사용_write": "methods 방식(폰트로 쓰기)", "재사용_copy": "methods 방식(글자 복사)",
+        "AI_블렌딩있음": "AI 인페인팅 방식 + SD 블렌딩", "AI_윈도우폰트": "AI 인페인팅 방식(윈도우 글꼴)",
+        "AI_최종": "AI 인페인팅 최종(1+4단계)",
         "AI_반듯": "반듯하게 쓰기 (지금)", "AI_기울기": "기울기 맞춰 쓰기 (B2)", "AI_원근": "원근까지 맞춰 쓰기 (B2-2)",
         "AI_B없음": "B3~B6 없음 (원근까지)", "AI_B전부": "B3~B6 적용 (질감, 그림자, 휘어짐, jpg 저장)"}
 

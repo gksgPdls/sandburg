@@ -1,7 +1,7 @@
 """같은 문서 안의 숫자·기호 글자 모음 (copy 방식용).
 
 페이지 전체를 OCR(tesseract)로 읽어 숫자가 든 단어를 찾고, 단어마다 글자 단위 위치를 잡는다
-(동현님 receipt.char_boxes 사용). 각 글자는 (문자, 실제 획 외곽, 단어의 숫자 윗선 기준 세로 위치, 숫자 높이)로 저장.
+(methods 의 receipt.char_boxes 사용). 각 글자는 (문자, 실제 획 외곽, 단어의 숫자 윗선 기준 세로 위치, 숫자 높이)로 저장.
 """
 import csv
 import io
@@ -70,7 +70,7 @@ def build(gray, exclude=None):
 
 def compose(img, src_img, lib, text, right, top, height, gap, ink, near, use_count, tol=0.12):
     """text를 오른쪽 끝 right, 숫자 윗선 top에 맞춰 배치한다.
-    문서에 같은 글자(크기 차이 tol 이내)가 있으면 src_img에서 픽셀 블록째 복사해 붙이고(동현님 copy_block 방식),
+    문서에 같은 글자(크기 차이 tol 이내)가 있으면 src_img에서 픽셀 블록째 복사해 붙이고(methods 의 copy_block 방식),
     없으면 그 글자만 폰트로 쓴다(edit_ops.write). 붙인 영역 목록과 (복사 수, 폰트 수)를 돌려준다."""
     placed, n_copy, n_font = [], 0, 0
     x_right = right

@@ -1,5 +1,5 @@
 """C4: 내용 논리가 맞는 위조 목록 (탐지기의 논리 검사에 안 걸리게).
-원본마다 표를 읽어(동현님 receipt.read_table, auto_receipt.total_of 그대로) 아래 규칙 중 되는 것 하나를 골라
+원본마다 표를 읽어(methods 의 receipt.read_table, auto_receipt.total_of 그대로) 아래 규칙 중 되는 것 하나를 골라
 함께 바꿔야 하는 칸을 모두 같이 바꾸는 목록을 만든다.
 
 규칙 (앞에서부터 시도)
@@ -37,7 +37,7 @@ TODAY = dt.date.today()
 DATE_SHIFT = 14      # 날짜를 옮기는 최대 일수 (10/23: 60일이면 5월 영수증이 7월로 가서 부자연스러움)
 
 
-OCR = "rapid"        # rapid: RapidOCR(문서 전체 글자 줄 찾기+읽기), tesseract: 동현님 표 칸 나누기 + tesseract
+OCR = "rapid"        # rapid: RapidOCR(문서 전체 글자 줄 찾기+읽기), tesseract: methods 의 표 칸 나누기 + tesseract
 FALLBACK = True      # 관계를 못 찾으면 칸 하나만 바꾸는 위조(논리 깨짐)라도 만든다. --strict 로 끔
 _RAPID = None
 AMOUNT = re.compile(r"^\d{1,3}(,\d{3})+$|^\d{4,}$")
@@ -52,7 +52,7 @@ def _rapid():
 
 
 def read_cells(gray):
-    """문서의 값 칸 목록. 각 칸 dict(x, y, w, h, text, conf, amount) (동현님 read_table과 같은 모양).
+    """문서의 값 칸 목록. 각 칸 dict(x, y, w, h, text, conf, amount) (methods 의 read_table과 같은 모양).
     rapid: 표 선이 흐리거나 비스듬해도 글자 줄을 찾음. 한 줄에 값 하나만 있는 것(금액 하나, 날짜 하나 등)을 칸으로 씀."""
     if OCR == "tesseract":
         from receipt import read_table

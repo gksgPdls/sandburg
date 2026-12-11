@@ -7,7 +7,7 @@
 
 예)
   python generator/alteration/forge/forge.py --src ~/Desktop/새사진 --out 새사진
-  python generator/alteration/forge/forge.py --src outputs/고도화/원본목록.csv --out 최종_내방식 --limit 10
+  python generator/alteration/forge/forge.py --src outputs/고도화/원본목록.csv --out 최종_AI인페인팅 --limit 10
   python generator/alteration/forge/forge.py --src ~/Desktop/새사진 --out 새사진 --logic 엄격 --off b6,c2
 설정 기본값: generator/alteration/forge/forge_config.json
 결과: outputs/고도화/<out>/AI/ (위조 이미지, 마스크, 생성기록.csv), 비교이미지/, 점수.csv"""

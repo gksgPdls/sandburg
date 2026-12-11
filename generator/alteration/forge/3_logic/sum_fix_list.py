@@ -1,4 +1,4 @@
-"""C3: 합계 맞추기 목록 만들기. 원본마다 표를 읽어(동현님 receipt.read_table, auto_receipt.total_of 그대로 사용)
+"""C3: 합계 맞추기 목록 만들기. 원본마다 표를 읽어(methods 의 receipt.read_table, auto_receipt.total_of 그대로 사용)
 '맨 아래 금액 = 위 금액들의 합'이 성립하는 열을 찾고, 항목 하나와 합계를 같이 바꾸는 목록을 만든다.
 항목을 바꾼 만큼 합계도 바꿔서 열 합계는 맞는다 (내용 검사로는 이 열에서 못 잡는 위조).
 

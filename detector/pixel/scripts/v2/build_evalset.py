@@ -5,7 +5,7 @@ A 검사(픽셀·글자 쪽 새 탐지) 평가셋 만들기 (2026-10-30).
 
 결과: outputs/평가셋/manifest.csv  (+ outputs/평가셋/jpg/ 다시 저장한 위조본)
   id, path, label(normal/forged), group, method, mask, split(tune/test), source_id
-  group: 정상 / 티나는변조(v1 흰 박스, 동현님 샘플) / 고도화변조(v2_한칸_평가용 300장 + VLM_8·이전논리_8·한칸_8) / 복사붙여넣기(칸_복사 400장)
+  group: 정상 / 티나는변조(v1 흰 박스, methods 샘플) / 고도화변조(v2_한칸_평가용 300장 + VLM_8·이전논리_8·한칸_8) / 복사붙여넣기(칸_복사 400장)
   split: v1 원본·위조는 기존 탐지기 튜닝과 같은 나눔(seed 0), 나머지는 id로 고정 나눔
 
 주의: v1 위조본은 PNG, 원본은 JPEG라 그대로 비교하면 '파일 형식'을 잡는다.

@@ -1,11 +1,11 @@
 """풀이 틀: 아래 판단() 함수 하나만 채우면 문제를 차례로 돌려 답안 CSV를 만든다.
-평가셋 폴더에 '풀이_틀.py'로 복사되어 들어간다 (make_testset.py). 자기 이름으로 복사해서 고쳐 쓴다 (예: 풀이_동현_딥시크.py).
+평가셋 폴더에 '풀이_틀.py'로 복사되어 들어간다 (make_testset.py). 자기 이름으로 복사해서 고쳐 쓴다 (예: 풀이_VLM판단.py).
 
-    python 풀이_동현_딥시크.py --이름 동현_딥시크_v1 --처음 10      먼저 10문제만 시험
-    python 풀이_동현_딥시크.py --이름 동현_딥시크_v1               전체 → 답안/답안_동현_딥시크_v1.csv
-    python 풀이_동현_딥시크.py --이름 동현_딥시크_v1 --긴변 1500    사진을 긴 변 1500px로 줄여 판단()에 넘김 (AI API 비용·속도)
+    python 풀이_VLM판단.py --이름 VLM판단_v1 --처음 10      먼저 10문제만 시험
+    python 풀이_VLM판단.py --이름 VLM판단_v1               전체 → 답안/답안_VLM판단_v1.csv
+    python 풀이_VLM판단.py --이름 VLM판단_v1 --긴변 1500    사진을 긴 변 1500px로 줄여 판단()에 넘김 (AI API 비용·속도)
                                                                  판단()이 돌려준 상자는 자동으로 원래 크기 좌표로 되돌려 적는다
-    python 풀이_동현_딥시크.py --이름 동현_딥시크_v1 --이어서       이미 답한 문제는 건너뜀 (중간에 끊겼을 때)
+    python 풀이_VLM판단.py --이름 VLM판단_v1 --이어서       이미 답한 문제는 건너뜀 (중간에 끊겼을 때)
 
 규칙: 한 장씩 따로 판단한다(다른 문제 사진과 비교하지 않는다). 정답_채점용/ 은 쓰지 않는다.
 필요: Python 3, Pillow
@@ -45,7 +45,7 @@ def read(p):
 
 def main():
     ap = argparse.ArgumentParser(description="풀이 틀: 판단() 함수로 평가셋을 풀어 답안 CSV를 만든다")
-    ap.add_argument("--이름", required=True, help="답안 이름 → 답안/답안_<이름>.csv (예: 동현_딥시크_v1)")
+    ap.add_argument("--이름", required=True, help="답안 이름 → 답안/답안_<이름>.csv (예: VLM판단_v1)")
     ap.add_argument("--처음", type=int, default=0, help="앞에서 이만큼만 (0이면 전부)")
     ap.add_argument("--긴변", type=int, default=0, help="사진을 이 길이(긴 변, px)로 줄여 판단()에 넘김 (0이면 원래 크기)")
     ap.add_argument("--이어서", action="store_true", help="이미 답한 문제는 건너뜀")

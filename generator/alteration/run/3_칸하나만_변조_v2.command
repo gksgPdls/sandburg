@@ -1,5 +1,5 @@
 #!/bin/bash
-# 위조 이미지 만들기 (AI 인페인팅 방식 전용. 동현님 방식은 generator/alteration/methods/scripts 코드를 따로 실행). 더블클릭하면 터미널이 열리고 사진 폴더(또는 목록 CSV)를 물어봄
+# 위조 이미지 만들기 (AI 인페인팅 방식 전용. methods 방식은 generator/alteration/methods/scripts 코드를 따로 실행). 더블클릭하면 터미널이 열리고 사진 폴더(또는 목록 CSV)를 물어봄
 # 같은 일을 터미널에서: .venv/bin/python generator/alteration/forge/forge.py --src <폴더 또는 CSV> --out <결과 이름> [--limit N]
 # 자세한 건 docs/고도화_사용법.md
 set -e
