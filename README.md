@@ -20,17 +20,20 @@
 | [**`generator/alteration/claude/`**](generator/alteration/claude/) | **숫자 한 글자 복사 변조 (Claude 변조코드)**: 같은 서류 안의 다른 숫자 글자를 잘라 옮겨 붙임 → 글꼴 · 잉크 · 흐림이 원본과 같은 고난도 변조 |
 | [**`detector/`**](detector/) | **위변조 탐지기**: OpenRouter VLM 으로 문서 값을 읽고, **로직(공식 근거 규칙)** 과 **이미지 픽셀(다시 그린 칸)** 두 엔진으로 동시에 검사 |
 
-```
-generator/forgery      공식 서식 + 공식 기준 자료 ──→ 가상 진단서 · 영수증 (위조)
-generator/alteration   실제 서류 사진 ──→ 한 칸만 바꾼 변조본 + 마스크 + 라벨 (변조)
-                                                     │  평가셋
-detector/              서류 사진 ──┬─ OpenRouter VLM 문서 값 읽기 → 로직 엔진 ─┐
-                                   └─ 이미지 픽셀 엔진 ─────────────────────────┴→ 위변조 의심 / 확인 필요 / 정상 + 근거 위치
-```
+![탐지기 전체 구조: VLM 판독 → 로직 엔진, 픽셀 엔진 병렬 → 등급형 판정](docs/images/architecture.png)
+<sub>탐지기 전체 구조: VLM 판독 → 로직 엔진, 픽셀 엔진 병렬 → 등급형 판정</sub>
+
+## 예시
 
 위조 문서 생성기 출력 예시 (진단서 · 진료비 계산서·영수증). 환자 · 병원 · 의사 정보는 모두 가상이며, 환자는 생성 결과를 비교하기 위해 고정한 가상 인물입니다.
 
 ![위조 문서 생성기 출력 예시](docs/images/generated_sample.png)
+
+변조 예시: 같은 서류 안의 숫자 글자를 옮겨 붙인 한 글자 변조와, 로직 엔진이 열 합계 모순으로 잡은 결과입니다 (가상 서류, 로컬 OCR 판독).
+
+![숫자 한 글자 복사 변조 전후](docs/images/alteration_before_after.png)
+
+![로직 엔진 탐지 결과](docs/images/detection_result.png)
 
 ## 설치
 

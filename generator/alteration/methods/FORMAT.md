@@ -47,6 +47,9 @@ generator/alteration/methods/samples/
 - 원본과 해상도가 같아야 합니다
 - 메타데이터처럼 영역이 없는 조작은 비워 둡니다
 
+![정답 마스크 예시: 바뀐 곳만 흰색 (가상 영수증)](../../../docs/images/mask_example.png)
+<sub>정답 마스크 예시: 바뀐 곳만 흰색 (가상 영수증)</sub>
+
 ## 4. 지켜야 할 것
 
 - **이미지는 git에 올라가지 않는다**(`.gitignore`가 막는다). 이미지는 둡니다
