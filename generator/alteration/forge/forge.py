@@ -37,7 +37,7 @@ def main():
     ap.add_argument("--src", required=True, help="원본 사진 폴더, 또는 목록 CSV")
     ap.add_argument("--out", required=True, help="결과 폴더 이름 (outputs/고도화/<out>)")
     ap.add_argument("--logic", choices=["끔", "시도", "엄격"], default=cfg["논리"],
-                    help="폴더일 때. 끔: 칸 하나만 바꿈 / 시도: 관계(합계·날짜 순서)를 맞추고 못 찾으면 칸 하나 (개발 중) / 엄격: 관계를 찾은 사진만 (개발 중)")
+                    help="폴더일 때. 끔: 칸 하나만 바꿈 / 시도: 관계(합계·날짜 순서)를 맞추고 못 찾으면 칸 하나 (실험용) / 엄격: 관계를 찾은 사진만 (실험용)")
     ap.add_argument("--ocr", choices=["rapid", "tesseract"], default=cfg["ocr"])
     ap.add_argument("--steps", default=cfg["steps"])
     ap.add_argument("--off", default=",".join(cfg["끄기"]), help="끌 기능 (쉼표로): " + ", ".join(OFF_FLAGS))

@@ -7,7 +7,7 @@
 | [**`generator/forgery/`**](generator/forgery/) | **위조 문서 자동 생성기**: 존재하지 않는 서류를 가상 정보로 새로 만듦 (공식 서식 + 심평원 단가 · 상병마스터) | 완료 |
 | [**`generator/alteration/`**](generator/alteration/) | **변조 문서 자동 생성기**: 실제 서류에서 한 부분만 바꿈 (획 따라 지우기 → 비슷한 글씨체로 다시 쓰기 → 블렌딩), 정답 마스크 · 라벨 포함 | 완료 |
 | [**`generator/alteration/claude/`**](generator/alteration/claude/) | **숫자 한 글자 복사 변조 (Claude 변조코드)**: 같은 서류 안의 다른 숫자 글자를 잘라 옮겨 붙임 → 글꼴 · 잉크 · 흐림이 원본과 같은 고난도 변조 | 완료 |
-| [**`detector/`**](detector/) | **위변조 탐지기**: OpenRouter VLM 으로 문서 값을 읽고, **로직(공식 근거 규칙)** 과 **이미지 픽셀(다시 그린 칸)** 두 엔진으로 동시에 검사 | 🚧 **개발 중** |
+| [**`detector/`**](detector/) | **위변조 탐지기**: OpenRouter VLM 으로 문서 값을 읽고, **로직(공식 근거 규칙)** 과 **이미지 픽셀(다시 그린 칸)** 두 엔진으로 동시에 검사 | 완료 |
 
 ```
 generator/forgery      공식 서식 + 공식 기준 자료 ──→ 가상 진단서 · 영수증 (위조)
@@ -32,7 +32,7 @@ OpenRouter 키는 환경변수 `OPENROUTER_API_KEY` 나 `.venv/bin/python detect
 ## 공개 범위
 
 - 실제 서류 사진 · 라벨 · 평가 결과는 개인정보라 넣지 않았습니다. 코드와 공개 기준 자료(심평원 수가 · 상병마스터 · 공휴일 · 세무서 코드 · 법제처 서식)만 있습니다.
-- 위조 생성기의 환자 정보(`generator/forgery/config/patient.yaml`)는 가짜 값입니다.
+- 위조 생성기의 환자 정보(`generator/forgery/config/patient.yaml`, 송해성)는 실존 인물이 아닌 가상 인물입니다. 생성 결과를 비교하기 위해 모든 서류에 같은 환자로 고정한 통제변인입니다.
 - 외부 AI(OpenRouter)에는 합성 서류만 보냅니다. `detector/reader/or_client.refuse_real()` 이 실서류로 보이는 경로 · 파일 이름을 보내기 전에 막습니다.
 - 윈도우 글꼴은 라이선스 때문에 넣지 않았습니다 ([`generator/alteration/fonts/README.md`](generator/alteration/fonts/README.md)).
 

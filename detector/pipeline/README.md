@@ -1,6 +1,6 @@
 # pipeline — 합친 탐지기 (VLM 읽기 + 로직 · 픽셀 병렬 · OR 판정)
 
-> 🚧 개발 중. 전체 설명은 [`detector/README.md`](../README.md)
+> 전체 설명은 [`detector/README.md`](../README.md)
 
 ```
 사진 ─┬─ VLM 읽기 (OpenRouter Qwen, 1회) → 판독값(Reading) → 로직 엔진 (detector/logic 규칙) ─┐
