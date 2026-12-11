@@ -109,7 +109,25 @@ def main():
         passed = got == want
         ok += passed
         print(f"{'통과' if passed else '실패'} 계산 {f:28s} {str(want):5s} {str(got):5s}")
-    n = len(CASES) + len(calc) + len(tcases) + 1
+    # 약관 근거 찾기 (색인이 이 맥에 있을 때만)
+    from detector.pipeline import terms_rag as TR
+    extra = 0
+    if TR.INDEX.exists():
+        for fid, word in [("CANCER", "암"), ("FRACTURE", "골절"), ("BURN", "화상"), ("ADMISSION", "입원"), ("NONPAY", "비급여")]:
+            hits = TR.for_focus(fid, 2)
+            passed = bool(hits) and any(word in TR.cite(h) for h in hits)
+            ok += passed
+            extra += 1
+            print(f"{'통과' if passed else '실패'} 약관 {fid:12s} {TR.cite(hits[0])[:70] if hits else '-'}")
+        # 보험사별: 골절 담보가 있는 보험사만 조항이 나오고, 실손만 받아 둔 보험사(KB · 메리츠)는 '없음'
+        by = TR.by_insurer("FRACTURE", 1)
+        passed = len(by) >= 3 and all("골절" in TR.cite(v[0]) for v in by.values()) and "메리츠화재" not in by
+        ok += passed
+        extra += 1
+        print(f"{'통과' if passed else '실패'} 약관 보험사별 FRACTURE → {', '.join(by)}")
+    else:
+        print("(약관 색인이 없어 약관 시험은 건너뜀)")
+    n = len(CASES) + len(calc) + extra + len(tcases) + 1
     print(f"\n{ok}/{n} 통과")
     return 0 if ok == n else 1
 

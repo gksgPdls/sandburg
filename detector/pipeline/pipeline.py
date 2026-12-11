@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from detector.pipeline import decide as D  # noqa: E402
 from detector.pipeline import engines as E  # noqa: E402
 from detector.pipeline import vlm_read as V  # noqa: E402
@@ -53,11 +53,14 @@ def read_and_logic(image, doc, model, size, use_cache, locate):
     rec["판독"] = reading.fields
     res = E.logic(reading)
     res["note"] = "; ".join(notes)
-    if locate and res["fields"]:                                      # 걸린 칸만 위치를 한 번 더 묻는다
+    want = list(dict.fromkeys(res["fields"] + [f for x in res.get("focus", []) for f in x["fields"]]))
+    if locate and want:                                               # 걸린 칸 + 주목 칸 위치를 한 번에 묻는다
         try:
-            pos, c = V.locate(image, res["fields"], model, size, reading.get("amount_table"))
+            pos, c = V.locate(image, want, model, size, reading.get("amount_table"))
             rec["비용"] += c
-            res["boxes"] = list(dict.fromkeys(pos.values()))
+            res["boxes"] = list(dict.fromkeys(pos[f] for f in res["fields"] if f in pos))
+            for x in res.get("focus", []):
+                x["boxes"] = [pos[f] for f in x["fields"] if f in pos]
         except Exception as e:  # noqa: BLE001
             res["note"] += f"; 위치 묻기 실패 {type(e).__name__}"
     res["seconds"] = round(time.time() - t0, 2)

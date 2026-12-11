@@ -32,7 +32,7 @@ from detector.pipeline import engines as E  # noqa: E402
 from detector.pipeline import pipeline as P  # noqa: E402
 
 OUT = REPO / "outputs" / "combine"
-DTB = {"DOC210": "영수증", "DOC205": "영수증", "DOC203": "진단서"}
+DTB = {"DTB210": "영수증", "DTB205": "영수증", "DTB203": "진단서"}
 IMG_EXT = {".png", ".jpg", ".jpeg"}
 ANS_COLS = ["문제_id", "판정", "점수", "위치", "근거_종류", "이유"]
 SCORE = {"의심": "1.00", "확인필요": "0.50", "정상": "0.00"}

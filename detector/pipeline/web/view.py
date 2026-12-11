@@ -2,6 +2,8 @@
 
     view(logic, pixel, 판정, 판독 칸 dict, 문서 종류, 메모) → {verdict, kind, engines, findings, focus, reading, notes}
 """
+from detector.pipeline import terms_rag as T
+
 VERDICT = {"의심": "위변조 의심", "확인필요": "확인 필요", "정상": "정상"}
 LEVEL = {"의심": "위변조 의심", "확인필요": "확인 필요", "정상": "정상", "보류": "보류"}
 
@@ -34,6 +36,14 @@ def view(logic, pixel, verdict, fields, doc, note=""):
          "detail": (pixel.get("note") or "") + (f" 문서 점수 {pixel['score']}" if pixel.get("score") is not None else "")},
     ]
     return {"verdict": VERDICT.get(verdict, verdict), "kind": {"영수증": "receipt", "진단서": "diagnosis"}.get(doc, doc),
-            "engines": engines, "findings": findings, "focus": [],
+            "engines": engines, "findings": findings,
+            "focus": [{"name": x["name"], "what": " / ".join(x.get("what") or []),
+                       "why": (x.get("why") or "") + (" (근거: " + ", ".join(
+                           " ".join(v for v in (src.get("name"), src.get("clause")) if v) for src in x["sources"]) + ")"
+                           if x.get("sources") else ""),
+                       "terms": [{"cite": T.cite(t), "snippet": t["snippet"]} for t in x.get("terms") or []],
+                       "terms_by": {ins: [{"cite": T.cite(t), "snippet": t["snippet"]} for t in ts]
+                                    for ins, ts in (x.get("terms_by") or {}).items()},
+                       "boxes": [_box(b) for b in x.get("boxes") or [] if b]} for x in logic.get("focus", [])],
             "reading": {k: {"value": v} for k, v in (fields or {}).items()},
             "notes": [n for n in (note or "").split("; ") if n]}

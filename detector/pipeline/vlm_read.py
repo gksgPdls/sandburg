@@ -206,7 +206,8 @@ FIELD_LABEL = {"totals.t1": "합계 줄 ① 본인부담금", "totals.t2": "합�
                "paid.total": "납부 합계", "visit.start": "진료기간 시작일", "visit.end": "진료기간 끝 날짜", "issue_date": "발행일",
                "receipt_no": "영수증번호", "institution.bizno": "사업자등록번호", "patient.rrn": "주민등록번호",
                "dates.onset": "발병 연월일", "dates.diagnosis": "진단 연월일", "dates.issue": "발행일", "diagnoses": "질병분류기호",
-               "dates.admit": "입원일", "dates.discharge": "퇴원일"}
+               "dates.admit": "입원일", "dates.discharge": "퇴원일",
+               "opinion": "소견 (사고 경위 · 수술명 · 조직검사 결과 · 입퇴원이 적힌 글)"}
 
 
 def table_label(fld, table):

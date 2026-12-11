@@ -36,7 +36,8 @@
 | `calibrate_pixel.py` | 픽셀 기준값 정하기 (정상 서류만, 로컬) → `pixel_thresholds.json` |
 | `printed_formula.py` | 로직 A1: 서류에 인쇄된 산식으로 계산 (서식 무관) |
 | `table_sums.py` | 로직 A2: 금액표를 보이는 그대로 읽어 열 합계 확인 (서식 무관) |
-| `test_logic_a1_a2.py` | A1 · A2 시험 (외부 호출 없음): `.venv/bin/python detector/pipeline/test_logic_a1_a2.py` |
+| `terms_rag.py` | 주목 칸마다 보험사 공개 약관에서 근거 조항 찾기 (외부 호출 없음) |
+| `test_logic_a1_a2.py` | A1 · A2 · 약관 근거 시험 (외부 호출 없음): `.venv/bin/python detector/pipeline/test_logic_a1_a2.py` |
 
 ## 실행
 
@@ -96,3 +97,27 @@
 
 - 이 실행기(`run.py`)로 OpenRouter 를 직접 부른 적은 아직 없습니다. 처음엔 `--처음 10` 으로 판독값 변환이 맞는지 `문서별.jsonl` 의 `판독` 을 확인하세요
 - 저해상도(1,500px) 서류의 VLM 판독 보강
+
+
+## 주목 칸 (보험금이 걸린 칸, 판정 아님)
+
+로직 엔진의 `focus.focus` (`detector/logic/data/focus_rules.yaml`, 8가지: 암·유사암 · 진단일과 보장개시일 · 골절 · 화상 · 수술 · 입원 기간 · 상해·질병 · 비급여)를
+VLM 판독값에 돌려 `logic["focus"]` 로 냅니다 (`engines.logic`). 위치는 걸린 칸과 함께 한 번에 묻습니다 (`pipeline.read_and_logic`).
+화면에는 보라 점선 상자와 이유 · 약관 근거가 나옵니다 (`web/view.py`).
+'영수증 비급여'는 비급여가 있는 모든 영수증에 떠서, 주사 · 영상 · 재활 · 처치 줄 비급여 합이 5만 원 이상일 때만 남깁니다 (`engines.NONPAY_ROWS`, `NONPAY_MIN`).
+
+## 주목 칸에 보험사 약관 근거 (`terms_rag.py`)
+
+보험사들이 공시실에 공개한 약관 PDF 를 `제n조(제목)` · `n. (제목)` 단위로 잘라 색인하고, 주목 칸 항목마다 **보험사별로** 관련 조항 2개를 찾아 붙입니다.
+약관은 용어가 정형화되어 있어 임베딩 모델 대신 글자 두 개씩 묶은 TF-IDF(조 제목 가중)로 찾고, 외부 호출 없이 로컬에서 돕니다.
+조항 이름(특약 이름 · 조 제목)에 항목의 핵심 말(골절 · 화상 …)이 없으면 그 보험사는 '조항 없음'으로 둡니다 (실손 약관만 있는 보험사에서 엉뚱한 조항이 걸리지 않게).
+판정에는 쓰지 않고 근거로만 보여 줍니다.
+
+```bash
+# 약관 PDF 는 저장소에 넣지 않았습니다. 각 보험사 공시실에서 받아 detector/pipeline/terms/<보험사>/*.pdf 에 둡니다 (다른 곳이면 TERMS_DIR)
+.venv/bin/python -m detector.pipeline.terms_rag build                              # PDF → terms_index.json
+.venv/bin/python -m detector.pipeline.terms_rag search --보험사 삼성화재 골절 진단비
+```
+
+색인해 본 약관: 6개 보험사(DB손해보험 · 삼성화재 · 현대해상 · 한화손해보험 · KB손해보험 · 메리츠화재)의 공개 약관 12개, 조항 8,658개.
+실손 약관만 있는 보험사는 암 · 골절 · 화상 · 수술 · 입원이 '조항 없음'으로 나옵니다. 약관이 없으면 근거 없이 그대로 동작합니다.

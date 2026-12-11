@@ -38,9 +38,32 @@ def logic(reading):
     found = sorted(found, key=lambda f: GRADES.index(f["grade"]))
     strong = [f for f in found if f["grade"] in ("확정", "강함")]
     level = "의심" if strong else "확인필요" if found else "정상"
+    focus_items = [x for x in (_keep_focus(i, reading) for i in focus.focus(reading)) if x]
+    from detector.pipeline import terms_rag                                     # 보험사 공개 약관에서 근거 조항 (색인 없으면 빈 목록)
+    for x in focus_items:
+        x["terms_by"] = terms_rag.by_insurer(x["id"], 2)              # {보험사: [조항]} — 화면에서 보험사를 골라 본다
+        x["terms"] = x["terms_by"].get(terms_rag.DEFAULT_INSURER, [])
     return {"engine": "logic", "level": level, "strong": bool(strong), "findings": found,
             "fields": sorted({x for f in (strong or found) for x in f.get("fields", [])}),
+            "focus": focus_items,
             "boxes": [], "score": None, "seconds": round(time.time() - t0, 2), "note": ""}
+
+
+# 주목 칸 중 '영수증 비급여'는 비급여가 있는 모든 영수증에 떠서 의미가 없다 → 문제가 잦은 줄(주사·영상·재활·처치)의
+# 비급여 합이 NONPAY_MIN 원 이상일 때만, 그 줄들만 짚는다. 엔진(focus_rules.yaml)은 고치지 않고 여기서만 좁힌다.
+NONPAY_ROWS = ("inj_act", "inj_drug", "imaging", "rehab", "proc")
+NONPAY_MIN = 50000
+
+
+def _keep_focus(item, reading):
+    if item["id"] != "NONPAY":
+        return item
+    rows = [f"rows.{r}.nonpay" for r in NONPAY_ROWS if (reading.get(f"rows.{r}.nonpay") or 0) > 0]
+    total = sum(reading.get(f) or 0 for f in rows)
+    if total < NONPAY_MIN:
+        return None
+    return {**item, "fields": rows + [f for f in item["fields"] if f == "visit.start"],
+            "what": item["what"] + [f"주사·영상·재활·처치 비급여 합 {total:,}원"]}
 
 
 # ── 픽셀 ─────────────────────────────────────────────────────────────────────

@@ -6,6 +6,7 @@
 |---|---|---|
 | [**`generator/forgery/`**](generator/forgery/) | **위조 문서 자동 생성기**: 존재하지 않는 서류를 가상 정보로 새로 만듦 (공식 서식 + 심평원 단가 · 상병마스터) | 완료 |
 | [**`generator/alteration/`**](generator/alteration/) | **변조 문서 자동 생성기**: 실제 서류에서 한 부분만 바꿈 (획 따라 지우기 → 비슷한 글씨체로 다시 쓰기 → 블렌딩), 정답 마스크 · 라벨 포함 | 완료 |
+| [**`generator/alteration/claude/`**](generator/alteration/claude/) | **숫자 한 글자 복사 변조 (Claude 변조코드)**: 같은 서류 안의 다른 숫자 글자를 잘라 옮겨 붙임 → 글꼴 · 잉크 · 흐림이 원본과 같은 고난도 변조 | 완료 |
 | [**`detector/`**](detector/) | **위변조 탐지기**: OpenRouter VLM 으로 문서 값을 읽고, **로직(공식 근거 규칙)** 과 **이미지 픽셀(다시 그린 칸)** 두 엔진으로 동시에 검사 | 🚧 **개발 중** |
 
 ```
@@ -39,6 +40,6 @@ OpenRouter 키는 환경변수 `OPENROUTER_API_KEY` 나 `.venv/bin/python detect
 
 | 사람 | 맡은 부분 |
 |---|---|
-| 혜인 ([gksgPdls](https://github.com/gksgPdls)) | 위조 생성기 `generator/forgery`, 로직 엔진 `detector/logic`, 합친 탐지기 `detector/pipeline` (VLM 읽기 · 병렬 결합 · 웹 화면) |
+| 혜인 ([gksgPdls](https://github.com/gksgPdls)) | 위조 생성기 `generator/forgery`, 숫자 복사 변조 `generator/alteration/claude`, 로직 엔진 `detector/logic`, 합친 탐지기 `detector/pipeline` (VLM 읽기 · 병렬 결합 · 웹 화면 · 약관 근거 검색) |
 | 허소영 ([soyoungheo429](https://github.com/soyoungheo429)) | 변조 생성기 `generator/alteration/forge`, 픽셀 엔진 `detector/pixel` |
 | 김동현 ([nuzz3800](https://github.com/nuzz3800)) | 조작 방법별 변조 `generator/alteration/methods`, VLM 판독기 `detector/reader`, 채점 `detector/eval` |
